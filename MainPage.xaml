@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Gestion_empleados.MainPage"
+             BackgroundColor="White">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Buscar" Clicked="OnClickedBuscar"/>
+        <ToolbarItem Text="Guardar" Clicked="OnClickedGuardar"/>
+        <ToolbarItem Text="Actualizar" Clicked="OnClickedActualizar"/>
+        <ToolbarItem Text="Borrar" Clicked="OnClickedBorrar"/>
+        <ToolbarItem Text="Limpiar" Clicked="onClickedLimpiar"/>
+
+    </ContentPage.ToolbarItems>
+
+    <Grid
+            Margin="50">
+        <Image Source="omnivalsa.png" WidthRequest="600" HeightRequest="600" Opacity="0.1"/>
+
+
+        <Grid ColumnDefinitions="*" RowDefinitions="200,250,Auto,Auto"
+              ColumnSpacing="20" RowSpacing="30">
+
+            <HorizontalStackLayout Spacing="102" Grid.Column="0" Grid.Row="0">
+                <!--departamentos-->
+                <VerticalStackLayout >
+                    <Label Text="DEPARTAMENTOS" HorizontalOptions="Start"/>
+                    <CollectionView x:Name="cvDepartamentos" 
+                                HeightRequest="200" SelectionMode="Single" 
+                                    >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid >
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroupList>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor"  Value="{StaticResource azulClarito}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateGroupList>
+                                    </VisualStateManager.VisualStateGroups>
+
+                                    <Label Text="{Binding nombre}" Style="{StaticResource lblListas}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!--localizaciones-->
+                <VerticalStackLayout>
+                    <Label Text="LOCALIZACIONES" HorizontalOptions="Start"/>
+                    <CollectionView x:Name="cvLocalizaciones" 
+                                HeightRequest="200" SelectionMode="Single" >
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+
+                                    <VisualStateManager.VisualStateGroups>
+                                        <VisualStateGroupList>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal" />
+                                                <VisualState x:Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor"  Value="{StaticResource azulClarito}" />
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateGroupList>
+                                    </VisualStateManager.VisualStateGroups>
+
+                                    <Label Text="{Binding .}" Style="{StaticResource lblListas}" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </HorizontalStackLayout>
+
+            <!--CollectionView de los atributos de Empleado-->
+            <CollectionView x:Name="cvAtributosEmpleados"
+                Grid.Row="1" Grid.Column="0"
+                Margin="10" SelectionMode="Single"
+                SelectionChanged="Empleado_SelectionChanged">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="2" />
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.Header >
+                    <Grid ColumnDefinitions="*,*,*,*,*" 
+                              ColumnSpacing="100">
+                        <Label Text="APELLIDOS" Grid.Column="0"/>
+                        <Label Text="OFICIOS" Grid.Column="1"/>
+                        <Label Text="SALARIOS" Grid.Column="2" />
+                        <Label Text="COMISIONES" Grid.Column="3" />
+                        <Label Text="FECHA ALTA" Grid.Column="4" />
+                    </Grid>
+                </CollectionView.Header>
+
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, *, *, *, *" 
+                           ColumnSpacing="100" >
+
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Selected">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="{StaticResource azulClarito}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <Label Grid.Column="0" Text="{Binding apellido}" VerticalOptions="Center" Style="{StaticResource lblContenidoCollectionView}"/>
+                            <Label Grid.Column="1" Text="{Binding oficio}" VerticalOptions="Center" Style="{StaticResource lblContenidoCollectionView}"/>
+                            <Label Grid.Column="2" Text="{Binding salario}" VerticalOptions="Center" Style="{StaticResource lblContenidoCollectionView}"/>
+                            <Label Grid.Column="3" Text="{Binding comision}" VerticalOptions="Center" Style="{StaticResource lblContenidoCollectionView}"/>
+                            <Label Grid.Column="4" Text="{Binding fechaAlta}" VerticalOptions="Center" Style="{StaticResource lblContenidoCollectionView}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!--lista de entrys-->
+            <HorizontalStackLayout  Grid.Row="2" 
+                         Spacing="125"
+                         HeightRequest="60">
+                <Entry x:Name="etApellidos" Placeholder="Apellido"/>
+
+                <Entry x:Name="etOficio" Placeholder="Oficio"/>
+
+                <Entry x:Name="etSalario" Placeholder="Salario"/>
+
+                <Entry x:Name="etComisiones" Placeholder="Comisiones" WidthRequest="140"/>
+
+                <DatePicker x:Name="dpFechaAlta"/>
+            </HorizontalStackLayout>
+
+
+            <HorizontalStackLayout
+                    Grid.Row="3"
+                    Spacing="80">
+                <!--ultima fila-->
+                <Label Text="Buscar por: "/>
+
+                <CollectionView x:Name="cvOpcionesBusqueda"
+                                SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroupList>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal" />
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor"  Value="{StaticResource azulClarito}" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateGroupList>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <Label Text="{Binding .}" Style="{StaticResource lblListas}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Entry x:Name="etBuscador" Placeholder="Buscador" WidthRequest="500"/>
+            </HorizontalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>
