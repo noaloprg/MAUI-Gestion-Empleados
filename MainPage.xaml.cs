@@ -53,7 +53,7 @@ namespace Gestion_empleados
 
                     if (empleadoNuevo != null)
                     {
-                        int id = await DAOGestion.CreateEmpleado(empleadoNuevo);
+                        int id = await DAOService.CreateEmpleado(empleadoNuevo);
                         await DisplayAlert("CREADO", $"Empleado {id} creado", "vovler");
                         await ActualizarListaDesdeBD();
                         LimpiarCampos();
@@ -77,7 +77,7 @@ namespace Gestion_empleados
 
                 if (emp != null)
                 {
-                    DAOGestion.ActualizarEmpleado(emp);
+                    DAOService.ActualizarEmpleado(emp);
                     await ActualizarListaDesdeBD();
                     LimpiarCampos();
                     await DisplayAlert("ACTUALIZADO", $"Empleado {emp.id} actualizado", "vovler");
@@ -93,7 +93,7 @@ namespace Gestion_empleados
             {
                 Empleado empleadoSeleccionado = cvAtributosEmpleados.SelectedItem as Empleado;
 
-                int id = Convert.ToInt32(await DAOGestion.EliminarEmpleado(empleadoSeleccionado.id));
+                int id = Convert.ToInt32(await DAOService.EliminarEmpleado(empleadoSeleccionado.id));
                 await DisplayAlert("ELIMIINADO", $"Empleado {id} eliminado", "vovler");
                 await ActualizarListaDesdeBD();
                 LimpiarCampos();
@@ -246,7 +246,7 @@ namespace Gestion_empleados
         {
             //limpiamos la lista por si acaso
             listaEmpleados = new List<Empleado>();
-            listaEmpleados = await DAOGestion.GetAllEmpleados();
+            listaEmpleados = await DAOService.GetAllEmpleados();
         }
         private async Task IniciarDatosDeBD()
         {
@@ -270,8 +270,8 @@ namespace Gestion_empleados
         private async Task ObtenerDatosDAO()
         {
             //obtiene los datos del DAO 
-            listaDepartamentos = await DAOGestion.GetAllDepartamentos();
-            listaEmpleados = await DAOGestion.GetAllEmpleados();
+            listaDepartamentos = await DAOService.GetAllDepartamentos();
+            listaEmpleados = await DAOService.GetAllEmpleados();
 
         }
 

@@ -11,11 +11,13 @@ using Microsoft.Data.Sqlite;
 
 namespace Gestion_empleados.Servicios
 {
-    class DAOGestion
+    class DAOService
     {
         //CONEXION
         private const string NOMBRE_BD = "empresa.db";
-        private static string rutaBD = Path.Combine(FileSystem.AppDataDirectory, NOMBRE_BD);
+
+        public static string rutaBD = Path.Combine(FileSystem.AppDataDirectory, NOMBRE_BD);
+
         private static string stringConexion = $"Data Source={rutaBD}";
         public static SqliteConnection GetConexion()
         {
@@ -203,5 +205,23 @@ namespace Gestion_empleados.Servicios
             }
         }
 
+        public static async Task EliminarTablas()
+        {
+            string query = "DROP TABLE IF EXISTS empleados";
+            string queryDepartamentos = "DROP TABLE IF EXISTS empleados";
+
+            using (var conexion = GetConexion())
+            {
+                await conexion.OpenAsync();
+                using (var command = new SqliteCommand(query, conexion))
+                {
+                    await command.ExecuteNonQueryAsync();
+                   
+                    command.CommandText = queryDepartamentos;
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
     }
 }
