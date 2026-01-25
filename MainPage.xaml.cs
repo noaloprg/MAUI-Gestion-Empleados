@@ -37,7 +37,6 @@ namespace Gestion_empleados
 
         }
 
-
         private async void OnClickedGuardar(object sender, EventArgs e)
         {
             if (cvDepartamentos.SelectedItem != null)
@@ -49,7 +48,7 @@ namespace Gestion_empleados
                 if (dpto != null)
                 {
                     var idDpto = dpto.id;
-                    Empleado empleadoNuevo = await GetEmpleadoDeEntry(idDpto);
+                    Empleado empleadoNuevo = await EntryService.GetEmpleadoDeEntry(idDpto, listaEntradas, dpFechaAlta);
 
                     if (empleadoNuevo != null)
                     {
@@ -72,7 +71,7 @@ namespace Gestion_empleados
                 var empSeleccinado = cvAtributosEmpleados.SelectedItem as Empleado;
 
                 //la comprobacion de si los campos estan completos se hace en GetEmpleadoEntry()            
-                Empleado emp = await GetEmpleadoDeEntry(empSeleccinado.idDepartamento);
+                Empleado emp = await EntryService.GetEmpleadoDeEntry(empSeleccinado.idDepartamento, listaEntradas, dpFechaAlta);
                 emp.id = empSeleccinado.id;
 
                 if (emp != null)
@@ -142,54 +141,7 @@ namespace Gestion_empleados
         {
             var empleado = e.CurrentSelection.FirstOrDefault() as Empleado;
 
-            if (empleado != null) RellenarEntrysEmpleado(empleado);
-
-        }
-
-
-        //METODOS RELACIONADOS CON ENTRY
-        //el id se define despues para asi poder usar el metodo para crear (sin id) y actualizar  (con id)
-        private async Task<Empleado> GetEmpleadoDeEntry(int idDep)
-        {
-            try
-            {
-                //si todos los campos estan completos se devuevle el empleado
-                if (ComprobarEntrysCompletos())
-                {
-                    return new Empleado
-                    {
-                        apellido = listaEntradas[0].Text.ToUpper(),
-                        oficio = listaEntradas[1].Text.ToUpper(),
-                        salario = Convert.ToDecimal(listaEntradas[2].Text),
-                        comision = Convert.ToDouble(listaEntradas[3].Text),
-                        fechaAlta = DateOnly.FromDateTime(dpFechaAlta.Date),
-                        idDepartamento = idDep
-                    };
-                }
-                else return null;
-            }
-            catch (Exception ex)
-            {
-                await DisplayAlert("ERROR", "El tipo de dato de alguno de los campos es incorrecto", "volver");
-                return null;
-            }
-        }
-        private bool ComprobarEntrysCompletos()
-        {
-            var esCorrecto = true;
-            foreach (var entrada in listaEntradas)
-            {
-                if (string.IsNullOrEmpty(entrada.Text)) esCorrecto = false;
-            }
-            return esCorrecto;
-        }
-        private void RellenarEntrysEmpleado(Empleado e)
-        {
-            listaEntradas[0].Text = e.apellido.ToString();
-            listaEntradas[1].Text = e.oficio.ToString();
-            listaEntradas[2].Text = e.salario.ToString();
-            listaEntradas[3].Text = e.comision.ToString();
-            dpFechaAlta.Date = e.fechaAlta.ToDateTime(TimeOnly.MinValue);
+            if (empleado != null) EntryService.RellenarEntrysEmpleado(empleado, listaEntradas, dpFechaAlta);
 
         }
 

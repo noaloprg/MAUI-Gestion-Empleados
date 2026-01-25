@@ -18,10 +18,12 @@ namespace Gestion_empleados
         //SOLO SE CREAN 1 VEZ
         private async Task IniciarBBDD()
         {
-            if (File.Exists(DAOService.rutaBD))
-            {
-                await DAOService.EliminarTablas();
-            }
+            /*  if (File.Exists(DAOService.rutaBD))
+              {
+                  await DAOService.EliminarTablas();
+              }
+            */
+
             //creacion e insercion de datos desde el DAO
             await DAOService.CrearTablas();
             await DAOService.InsertarDatosBase();
